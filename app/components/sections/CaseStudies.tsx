@@ -1,5 +1,6 @@
 import { Container } from "@/app/components/layout/Container";
 import { projectsById } from "@/app/lib/projects";
+import { SamCallCount } from "./SamCallCount";
 
 const { pricing, sam } = projectsById;
 const caseStudies = [
@@ -55,7 +56,7 @@ export function CaseStudies() {
               <h3 className="font-display text-2xl font-semibold">{title}</h3>
               <p className="mt-3 leading-relaxed text-text-muted">{description}</p>
               <p className="mt-5 border-t border-surface-border pt-5 font-mono text-sm leading-relaxed text-accent">
-                {result}
+                {project.id === sam.id ? <SamCallCount snapshot={result} /> : result}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-text-muted">{evidence}</p>
               <p className="mt-3 text-sm leading-relaxed text-text-muted">{decision}</p>
