@@ -1,29 +1,23 @@
-"use client";
-
 import { Container } from "@/app/components/layout/Container";
 import { Card } from "@/app/components/ui/Card";
 import { projects } from "@/app/lib/projects";
 
 export function Projects() {
-  return (
-    <section id="work" className="py-24">
-      <Container>
-        {/* Section header */}
-        <div className="max-w-2xl">
-          <p className="text-sm text-text-muted">The system</p>
-          <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
-            One system, seven agents.
-          </h2>
-          <p className="mt-4 text-lg text-text-muted">
-            Each project below is a working part of a lead-recovery pipeline —
-            built, deployed, and stress-tested independently, then wired
-            together.
-          </p>
-        </div>
+  const supportingProjects = projects.filter(
+    ({ id }) => id !== "pricing" && id !== "sam",
+  );
 
-        {/* Projects grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+  return (
+    <section id="work" className="scroll-mt-20 py-12 sm:py-16">
+      <Container>
+        <h2 className="font-display text-3xl font-bold sm:text-4xl">
+          Supporting projects
+        </h2>
+        <p className="mt-3 max-w-xl text-text-muted">
+          Follow-up, opt-out handling, monitoring, and recovery around the lead pipeline.
+        </p>
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {supportingProjects.map((project) => (
             <Card key={project.id} project={project} />
           ))}
         </div>

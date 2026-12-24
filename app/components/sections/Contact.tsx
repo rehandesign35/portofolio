@@ -40,11 +40,11 @@ export function Contact() {
             GitHub
           </a>
           <a
-            href="/resume.docx"
+            href="/resume.pdf"
             download
             className="rounded-full border border-surface-border px-7 py-3 font-medium text-text-primary transition-colors hover:bg-surface"
           >
-            Download Resume
+            Download résumé (PDF)
           </a>
         </div>
       </Container>

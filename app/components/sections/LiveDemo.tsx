@@ -26,16 +26,15 @@ export function LiveDemo() {
   }, []);
 
   return (
-    <section id="demo" className="py-24">
+    <section id="demo" className="scroll-mt-20 py-12 sm:py-16">
       <Container>
         <div className="max-w-2xl">
           <p className="text-sm text-text-muted">Live demo</p>
           <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
-            Try It Live
+            Try the pricing assistant
           </h2>
           <p className="mt-4 text-lg text-text-muted">
-            This is Project 3 — the RAG pricing assistant — running live. Ask it
-            a pricing question.
+            Try “What is the wattage of the XR-400 panel?” Look for the citation below the answer.
           </p>
         </div>
 
@@ -71,7 +70,6 @@ export function LiveDemo() {
               title="RAG Pricing Assistant — Live Demo"
               className={`h-[500px] md:h-[600px] w-full border-0 ${loaded ? "block" : "hidden"}`}
               onLoad={handleLoad}
-              allow="microphone"
             />
           )}
         </div>

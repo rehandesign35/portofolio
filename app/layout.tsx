@@ -15,22 +15,22 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Rehan — AI Engineer | Portfolio",
+  title: "Rehan Rizwan | AI Engineer",
   description:
-    "AI systems that catch the leads your business is already losing. Seven connected agents — voice, follow-up, pricing, compliance, and monitoring — built and stress-tested with real data.",
+    "Rehan Rizwan builds voice agents, retrieval systems, and automation for lead recovery. Explore demos, evaluation results, and source code.",
   openGraph: {
-    title: "Rehan — AI Engineer | Portfolio",
+    title: "Rehan Rizwan | AI Engineer",
     description:
-      "AI systems that catch the leads your business is already losing. Seven connected agents built and stress-tested with real data.",
+      "Rehan Rizwan builds voice agents, retrieval systems, and automation for lead recovery. Explore demos, evaluation results, and source code.",
     type: "website",
     locale: "en_US",
     siteName: "Rehan — AI Engineer",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rehan — AI Engineer | Portfolio",
+    title: "Rehan Rizwan | AI Engineer",
     description:
-      "AI systems that catch the leads your business is already losing. Seven connected agents built and stress-tested with real data.",
+      "Rehan Rizwan builds voice agents, retrieval systems, and automation for lead recovery. Explore demos, evaluation results, and source code.",
   },
   icons: {
     icon: "/favicon.ico",

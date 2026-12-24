@@ -63,6 +63,10 @@ export function Card({ project }: { project: Project }) {
         <span className="text-sm text-text-muted">{project.metric.label}</span>
       </p>
 
+      {project.limitation && (
+        <p className="mt-3 text-sm leading-relaxed text-text-muted">{project.limitation}</p>
+      )}
+
       {/* Stack tags */}
       <div className="mt-4 flex flex-wrap gap-2">
         {project.stack.map((tag) => (

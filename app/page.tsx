@@ -15,15 +15,15 @@ export default function Home() {
       <Header />
       <main className="pt-16">
         <Container>
-          <section className="flex min-h-[85vh] items-center">
+          <section className="py-12 sm:py-16 lg:py-20">
             <Hero />
           </section>
         </Container>
-        <About />
-        <Projects />
-        <SystemDiagram />
-        <LiveDemo />
         <CaseStudies />
+        <LiveDemo />
+        <SystemDiagram />
+        <Projects />
+        <About />
         <Contact />
       </main>
       <Footer />

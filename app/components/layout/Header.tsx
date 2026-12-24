@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { Container } from "./Container";
 
 const navLinks = [
-  { label: "Work", href: "#work" },
+  { label: "Work", href: "#case-studies" },
+  { label: "Demo", href: "#demo" },
   { label: "System", href: "#system" },
-  { label: "Case Studies", href: "#case-studies" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -49,19 +49,6 @@ export function Header() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  const handleClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
-      const id = href.slice(1);
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const y = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: prefersReducedMotion ? "auto" : "smooth" });
-    },
-    [prefersReducedMotion],
-  );
-
   const bgOpacity = scrolled ? 0.8 : 0;
   const blur = scrolled ? 12 : 0;
   const borderBottom = scrolled ? "rgba(255,255,255,0.08)" : "transparent";
@@ -86,14 +73,14 @@ export function Header() {
             rehan.
           </Link>
 
-          <nav className="flex items-center gap-8">
+          <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-8">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.slice(1);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => handleClick(e, link.href)}
+                  aria-current={isActive ? "location" : undefined}
                   className="relative text-sm transition-colors"
                   style={{
                     color: isActive ? "#E8873A" : "#9A9A9F",
