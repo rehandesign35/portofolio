@@ -1,6 +1,6 @@
 import { Container } from "@/app/components/layout/Container";
 import { projectsById } from "@/app/lib/projects";
-import { SamCallCount } from "./SamCallCount";
+import { SamCallMetrics } from "./SamCallMetrics";
 
 const { pricing, sam } = projectsById;
 const caseStudies = [
@@ -26,9 +26,9 @@ const caseStudies = [
     title: "Sam, solar lead voice agent",
     description:
       "I built a Vapi voice assistant that qualifies solar leads, handles common objections, and tests booking through a Vercel webhook. The webhook records call outcomes in Supabase.",
-    result: "59 calls in the September 4, 2026 demo snapshot",
+    result: null,
     evidence:
-      "The project’s September snapshot records 6 qualified calls, 2 test bookings, and an average call duration of 2 minutes 44 seconds. The booking flow uses stubbed calendar slots.",
+      "The booking flow uses stubbed calendar slots.",
     decision:
       "Visitors initiate the public demo by phone or in their browser. The metrics dashboard exposes aggregate call data only.",
     links: [
@@ -55,9 +55,13 @@ export function CaseStudies() {
             >
               <h3 className="font-display text-2xl font-semibold">{title}</h3>
               <p className="mt-3 leading-relaxed text-text-muted">{description}</p>
-              <p className="mt-5 border-t border-surface-border pt-5 font-mono text-sm leading-relaxed text-accent">
-                {project.id === sam.id ? <SamCallCount snapshot={result} /> : result}
-              </p>
+              {result === null ? (
+                <SamCallMetrics />
+              ) : (
+                <p className="mt-5 border-t border-surface-border pt-5 font-mono text-sm leading-relaxed text-accent">
+                  {result}
+                </p>
+              )}
               <p className="mt-3 text-sm leading-relaxed text-text-muted">{evidence}</p>
               <p className="mt-3 text-sm leading-relaxed text-text-muted">{decision}</p>
               <div className="mt-auto flex flex-wrap gap-x-4 gap-y-3 pt-6 text-sm">
