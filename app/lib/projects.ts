@@ -46,7 +46,7 @@ export const projectsById = {
     name: "RAG Pricing Assistant",
     oneLiner: "Proposal & pricing chat grounded in company documentation.",
     stack: ["OpenAI", "pgvector", "Supabase"],
-    metric: { value: "0 hallucinations", label: "across 40 evaluation queries" },
+    metric: { value: "0 hallucinations", label: "across 40 queries in the September 2026 GPT-4o-mini evaluation" },
     feedsInto: "Feeds into → Compliance SDR",
     status: "launch-ready",
     href: "https://rag-pricing-assistant.vercel.app/",

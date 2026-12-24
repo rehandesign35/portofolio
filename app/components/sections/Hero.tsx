@@ -1,3 +1,5 @@
+import { projectsById } from "@/app/lib/projects";
+
 export function Hero() {
   return (
     <div className="max-w-3xl">
@@ -13,7 +15,7 @@ export function Hero() {
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <a
-          href="#demo"
+          href={projectsById.pricing.href}
           className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
         >
           Try the pricing assistant
@@ -27,7 +29,7 @@ export function Hero() {
         </a>
       </div>
       <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-muted">
-        <li>0 hallucinations across 40 evaluation queries</li>
+        <li>September 2026 GPT-4o-mini evaluation · 0 hallucinations across 40 queries</li>
         <li>6/6 compliance tests passed, including opt-out handling</li>
       </ul>
     </div>

@@ -1,88 +1,22 @@
-"use client";
-
-import { useState, useEffect, useCallback, useRef } from "react";
 import { Container } from "@/app/components/layout/Container";
-
-const DEMO_URL = "https://rag-pricing-assistant.vercel.app/";
+import { projectsById } from "@/app/lib/projects";
 
 export function LiveDemo() {
-  const [loaded, setLoaded] = useState(false);
-  const [timedOut, setTimedOut] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    timerRef.current = setTimeout(() => {
-      setTimedOut(true);
-    }, 8000);
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleLoad = useCallback(() => {
-    setLoaded(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-  }, []);
-
   return (
     <section id="demo" className="scroll-mt-20 py-12 sm:py-16">
       <Container>
         <div className="max-w-2xl">
-          <p className="text-sm text-text-muted">Live demo</p>
-          <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
+          <h2 className="font-display text-4xl font-bold md:text-5xl">
             Try the pricing assistant
           </h2>
           <p className="mt-4 text-lg text-text-muted">
-            Try “What is the wattage of the XR-400 panel?” Look for the citation below the answer.
+            Ask “What is the wattage of the XR-400 panel?” and look for the citation below the answer.
           </p>
-        </div>
-
-        <div
-          className="mt-12 relative overflow-hidden rounded-lg border border-surface-border bg-surface"
-        >
-          {/* Loading skeleton */}
-          {!loaded && !timedOut && (
-            <div className="h-[500px] md:h-[600px] w-full animate-pulse bg-surface" />
-          )}
-
-          {/* Timeout fallback */}
-          {timedOut && (
-            <div className="flex flex-col items-center justify-center gap-4 p-12 text-center">
-              <p className="text-text-muted">
-                Demo didn&apos;t load — open it directly:
-              </p>
-              <a
-                href={DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-muted transition-colors hover:text-text-primary"
-              >
-                Open in new tab ↗
-              </a>
-            </div>
-          )}
-
-          {/* Iframe */}
-          {!timedOut && (
-            <iframe
-              src={DEMO_URL}
-              title="RAG Pricing Assistant — Live Demo"
-              className={`h-[500px] md:h-[600px] w-full border-0 ${loaded ? "block" : "hidden"}`}
-              onLoad={handleLoad}
-            />
-          )}
-        </div>
-
-        {/* Fallback link */}
-        <div className="mt-4">
           <a
-            href={DEMO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-text-muted transition-colors hover:text-text-primary"
+            href={projectsById.pricing.href}
+            className="mt-6 inline-flex rounded-full bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
           >
-            Open in new tab ↗
+            Open the live demo
           </a>
         </div>
       </Container>

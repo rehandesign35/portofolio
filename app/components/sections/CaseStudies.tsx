@@ -11,13 +11,13 @@ const caseStudies = [
     title: "Solar pricing assistant",
     description:
       "I built a document-ingestion and retrieval pipeline for solar specs, pricing, financing, and incentives. The assistant cites the documents it uses and can decline questions the documents do not cover.",
-    result: "0 hallucinations across 40 evaluation queries",
+    result: "September 2026 evaluation · 0 hallucinations across 40 queries",
     evidence:
-      "The September 7, 2026 run covered 15 exact lookups, 15 synthesis questions, and 10 refusal cases. An automated judge compared answers with expected answers, and a separate check matched cited filenames against the expected sources. The run scored 14/15 on lookups, 12/15 on synthesis, and 29/29 on citations checked.",
+      "The September 7, 2026 evaluation measured the earlier GPT-4o-mini pipeline with hybrid retrieval. It scored 14/15 on exact lookups, 12/15 on synthesis, 9/10 on refusal cases, and 29/29 on citations checked.",
     decision:
       "In the first run, the prompt’s example filename appeared verbatim in answers and citations scored 0/28. Supplying the actual filenames in the prompt raised the result to 29/29.",
     links: [
-      { label: "Try the assistant", href: "#demo" },
+      { label: "Try the assistant", href: pricing.href },
       { label: "Evaluation results", href: pricing.repoHref + "/blob/main/docs/eval-results.md" },
       { label: "Example questions", href: pricing.repoHref + "/blob/main/eval/eval-set.json" },
       { label: "Scoring code", href: pricing.repoHref + "/blob/main/eval/run-eval.js" },
