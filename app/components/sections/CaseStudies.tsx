@@ -1,3 +1,5 @@
+import Image from "next/image";
+import pricingAnswer from "@/public/pricing-answer.png";
 import { Container } from "@/app/components/layout/Container";
 import { projectsById } from "@/app/lib/projects";
 import { SamCallMetrics } from "./SamCallMetrics";
@@ -53,6 +55,19 @@ export function CaseStudies() {
             >
               <h3 className="font-display text-2xl font-semibold">{title}</h3>
               <p className="mt-3 leading-relaxed text-text-muted">{description}</p>
+              {project.id === pricing.id && (
+                <figure className="mt-5">
+                  <Image
+                    src={pricingAnswer}
+                    alt="The live pricing assistant answers that Premium+Storage costs $43,700 before incentives and cites pricing-table.md."
+                    sizes="(min-width: 1024px) 500px, 88vw"
+                    className="h-auto w-full rounded-md border border-surface-border"
+                  />
+                  <figcaption className="mt-2 text-xs text-text-muted">
+                    Live demo using GPT-OSS 120B. Source <code>pricing-table.md</code>.
+                  </figcaption>
+                </figure>
+              )}
               {result === null ? (
                 <SamCallMetrics />
               ) : (
