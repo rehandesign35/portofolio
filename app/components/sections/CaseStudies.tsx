@@ -27,8 +27,6 @@ const caseStudies = [
     description:
       "I built a Vapi voice assistant that qualifies solar leads, handles common objections, and tests booking through a Vercel webhook. The webhook records call outcomes in Supabase.",
     result: null,
-    evidence:
-      "The booking flow uses stubbed calendar slots.",
     decision:
       "Visitors initiate the public demo by phone or in their browser. The metrics dashboard exposes aggregate call data only.",
     links: [
@@ -62,7 +60,7 @@ export function CaseStudies() {
                   {result}
                 </p>
               )}
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">{evidence}</p>
+              {evidence && <p className="mt-3 text-sm leading-relaxed text-text-muted">{evidence}</p>}
               <p className="mt-3 text-sm leading-relaxed text-text-muted">{decision}</p>
               <div className="mt-auto flex flex-wrap gap-x-4 gap-y-3 pt-6 text-sm">
                 {[...links, { label: "Source code", href: project.repoHref }].map(({ label, href }) =>

@@ -53,7 +53,11 @@ export function SamCallMetrics() {
   const rows = [
     { label: "Total calls", value: countFormat.format(metrics.count) },
     { label: "Qualification rate", value: rateFormat.format(metrics.qualificationRate) },
-    { label: "Booking rate", value: rateFormat.format(metrics.bookingRate) },
+    {
+      label: "Booking rate",
+      value: rateFormat.format(metrics.bookingRate),
+      note: "Test bookings use stubbed calendar slots.",
+    },
     { label: "Average call duration", value: formatDuration(metrics.averageDurationSeconds) },
   ];
 
@@ -63,10 +67,13 @@ export function SamCallMetrics() {
         {liveMetrics ? "Live from Sam’s dashboard" : "Demo snapshot · September 4, 2026"}
       </p>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-        {rows.map(({ label, value }) => (
+        {rows.map(({ label, value, note }) => (
           <div key={label}>
             <dt className="text-xs leading-snug text-text-muted">{label}</dt>
-            <dd className="mt-1 font-mono text-sm font-medium text-text-primary">{value}</dd>
+            <dd className="mt-1">
+              <span className="font-mono text-sm font-medium text-text-primary">{value}</span>
+              {note && <span className="mt-1 block text-xs leading-snug text-text-muted">{note}</span>}
+            </dd>
           </div>
         ))}
       </dl>
